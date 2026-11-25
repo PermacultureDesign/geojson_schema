@@ -1,0 +1,17 @@
+{
+  "name": "geojson_schema",
+  "version": "0.0.0",
+  "description": "LinkML schema for GeoJSON data structures",
+  "author": "Sean Marquez",
+  "license": "CC-BY-4.0",
+  "packageManager": "npm",
+  "workspaces": [
+    "./packages/*",
+    "./packages/@*/*"
+  ],
+  "m30pm": {
+    "versionControlTool": "git",
+    "buildTool": "gradle",
+    "loggingLevel": "error"
+  }
+}
