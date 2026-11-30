@@ -1,0 +1,5 @@
+LinkML schema definitions for GeoJSON data structures, based on the GeoJSON specification (RFC 7946).
+
+Core features:
+* classes defining GeoJSON objects (e.g., Geometry, Feature, FeatureCollection)
+* slots used by GeoJSON objects (e.g., type, coordinates, geometries)
