@@ -9,6 +9,13 @@
     "./packages/*",
     "./packages/@*/*"
   ],
+  "type": "module",
+  "scripts": {
+    "prepare": "npm run build",
+    "build": "tsup",
+    "lint": "eslint ./src/**/*.ts",
+    "test": "mocha --forbid-only"
+  },
   "m30pm": {
     "versionControlTool": "git",
     "buildTool": "gradle",
