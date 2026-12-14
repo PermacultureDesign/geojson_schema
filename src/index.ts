@@ -1,1 +1,5 @@
-export { runLinkMLValidate, ExecResult } from "./validate.js";
+export {
+  runLinkMLValidate,
+  runPydanticValidate,
+  ExecResult,
+} from "./validate.js";
