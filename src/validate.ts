@@ -1,5 +1,7 @@
 import { execSync } from "child_process";
 
+const pydanticValidatePath = "build/pydantic_validate_geojson_schema.py";
+
 export class ExecResult {
   private _exitCode: number;
   private _stdout: string;
@@ -7,16 +9,18 @@ export class ExecResult {
   private _stdout_lines: string[];
   private _stderr_lines: string[];
 
-  constructor(exitCode: number, stdout: string, stderr: string = "") {
+  constructor(
+    exitCode: number,
+    stdout: string,
+    stderr: string = "",
+    stdout_lines: any = "",
+    stderr_lines: any = ""
+  ) {
     this._exitCode = exitCode;
     this._stdout = stdout;
     this._stderr = stderr;
-
-    // parse stdout (split on newline and set split results to _stdout_lines)
-    this._stdout_lines = stdout.split("\n");
-
-    // parse stderr (split on newline and set split results to _stderr_lines)
-    this._stderr_lines = stderr.split("\n");
+    this._stdout_lines = stdout_lines;
+    this._stderr_lines = stderr_lines;
   }
 
   public get exitCode() {
@@ -59,12 +63,60 @@ export function runLinkMLValidate(
   }
   try {
     const stdout = execSync(command).toString();
-    return new ExecResult(0, stdout);
+    return new ExecResult(
+      0,
+      stdout.toString(),
+      "",
+      stdout.toString().split("\n"),
+      []
+    );
   } catch (error: any) {
     return new ExecResult(
       error.status,
       error.stdout.toString(),
-      error.stderr.toString()
+      error.stderr.toString(),
+      error.stdout.toString().split("\n"),
+      error.stderr.toString().split("\n")
+    );
+  }
+}
+
+export function runPydanticValidate(
+  dataPath: string,
+  targetClass: string = ""
+): ExecResult {
+  let command;
+  if (targetClass !== "") {
+    command =
+      "python " +
+      pydanticValidatePath +
+      " -t " +
+      targetClass +
+      " -v " +
+      dataPath;
+    " " + dataPath;
+  } else {
+    command = "python " + pydanticValidatePath + " -t " + " -v " + dataPath;
+  }
+  try {
+    const stdout = execSync(command).toString();
+    return new ExecResult(
+      0,
+      stdout.toString(),
+      "",
+      stdout.toString().split("\n"),
+      []
+    );
+  } catch (error: any) {
+    // parse then stringify stderr as formatted JSON string for stderr_lines
+    const stderr_as_obj = JSON.parse(error.stderr.toString());
+    const stderr_as_pretty_json_string = JSON.stringify(stderr_as_obj, null, 2);
+    return new ExecResult(
+      error.status,
+      error.stdout.toString(),
+      error.stderr.toString(),
+      error.stdout.toString().split("\n"),
+      stderr_as_pretty_json_string
     );
   }
 }
