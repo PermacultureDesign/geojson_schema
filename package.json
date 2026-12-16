@@ -12,7 +12,8 @@
   "type": "module",
   "scripts": {
     "prepare": "npm run build",
-    "build": "tsup",
+    "build": "tsup && ./gradlew assemble",
+    "clean": "./gradlew clean",
     "lint": "eslint ./src/**/*.ts",
     "test": "mocha --forbid-only"
   },

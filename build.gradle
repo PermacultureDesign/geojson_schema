@@ -28,7 +28,13 @@ def pydanticValidatorBuildFile = layout.buildDirectory.file("$pydanticValidatorF
 def pydanticValidatorViewFileName = "pydantic_validate_$schemaName$pyExtension$njkExtension"
 def pydanticValidatorViewFile = file("views/$pydanticValidatorViewFileName")
 
+tasks.register("loadSchema", Exec) {
+    outputs.files(loadedSchemaBuildFile)
+    commandLine "bash", "-c", "npm exec -- yds-load model -e $schemaName > ${ loadedSchemaBuildFile.get() }"
+}
+
 tasks.register("buildMergedSchema", Exec) {
+    inputs.files(tasks.named("loadSchema", Exec).map { loadedSchemaBuildFile })
     outputs.files(mergedSchemaBuildFile)
     commandLine "bash", "-c", "gen-yaml ${ loadedSchemaBuildFile.get() } > ${ mergedSchemaBuildFile.get() }"
 }
@@ -47,5 +53,23 @@ tasks.register("buildPydanticSchema", Exec) {
 
 tasks.register("buildPydanticValidator", Exec) {
     inputs.files(tasks.named("buildPydanticSchema", Exec).map { pydanticSchemaBuildFile })
+    outputs.files(pydanticValidatorBuildFile)
     commandLine "bash", "-c", "npm exec -- nunjucks -d ${ loadedSchemaBuildFile.get() } ${ pydanticValidatorViewFile } > ${ pydanticValidatorBuildFile.get() }"
+}
+
+tasks.register("runTests", Exec) {
+    inputs.files(tasks.named("buildPydanticValidator", Exec).map { pydanticSchemaBuildFile })
+    commandLine "bash", "-c", "npm run test"
+}
+
+tasks.named("assemble") {
+    dependsOn(cleanUpSchema)
+}
+
+tasks.named("check") {
+    dependsOn(runTests)
+}
+
+tasks.named("build") {
+    dependsOn(assemble, runTests)
 }
