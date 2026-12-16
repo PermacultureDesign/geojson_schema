@@ -1,0 +1,3 @@
+is_a: GeoJSONObject
+abstract: true
+slots: ((slots.yaml))

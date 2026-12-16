@@ -1,0 +1,5 @@
+description: An array of Geometry objects.
+range: Geometry
+multivalued: true
+inlined: true
+inlined_as_list: true

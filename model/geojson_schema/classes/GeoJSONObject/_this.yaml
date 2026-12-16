@@ -1,0 +1,3 @@
+description: Base class for all GeoJSON objects.
+abstract: true
+slots: ((slots.yaml))

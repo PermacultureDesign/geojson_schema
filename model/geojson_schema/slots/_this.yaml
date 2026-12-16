@@ -1,0 +1,8 @@
+type: ((type/_this.yaml))
+coordinates: ((coordinates/_this.yaml))
+geometries: ((geometries/_this.yaml))
+properties: ((properties/_this.yaml))
+id: ((id/_this.yaml))
+bbox: ((bbox/_this.yaml))
+features: ((features/_this.yaml))
+geometry: ((geometry/_this.yaml))

@@ -1,0 +1,3 @@
+description: The geometry object for a feature.
+range: GeoJSONObject
+any_of: ((any_of.yaml))

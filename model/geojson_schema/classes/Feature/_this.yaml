@@ -1,0 +1,3 @@
+is_a: GeoJSONObject
+slots: ((slots.yaml))
+slot_usage: ((slot_usage/_this.yaml))

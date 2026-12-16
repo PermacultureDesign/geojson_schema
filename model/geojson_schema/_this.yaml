@@ -1,3 +1,7 @@
 id: https://github.com/permaculturedesign/geojson_schema
 name: geojson_schema
 description: ((description))
+prefixes: ((prefixes/_this.yaml))
+imports: ((imports.yaml))
+slots: ((slots/_this.yaml))
+classes: ((classes/_this.yaml))

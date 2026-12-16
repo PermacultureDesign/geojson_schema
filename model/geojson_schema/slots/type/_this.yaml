@@ -1,0 +1,3 @@
+description: The GeoJSON type of the object.
+designates_type: true
+required: true
