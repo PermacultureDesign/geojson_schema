@@ -1,4 +1,16 @@
 # m30pm .gitignore
-dist/
-node_modules/
 .logs/
+
+# npm
+*-error.log
+.nyc_output/
+dist/
+lib/
+tmp/
+node_modules/
+**.DS_Store
+*.tsbuildinfo
+
+# gradle
+build/
+.gradle/

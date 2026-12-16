@@ -1,0 +1,85 @@
+from pydantic import ValidationError
+
+{% for class, property in classes %}
+{% if property.is_a == "GeoJSONObject" or property.is_a == "Geometry" %}
+from pydantic_{{ name }} import {{ class }}
+{% endif %}
+{% endfor %}
+
+import sys
+import argparse
+import json
+
+success_message = "No issues found"
+
+
+def {{ name }}_validate(model_class, data, verbosity=False):
+    try:
+        # Unpack the dictionary into keyword args for direct use in the class constructor.
+        model_class(**data)
+        if verbosity == True:
+            print(success_message)
+    except ValidationError as e:
+        # Catch and print validation errors as a JSON string with exit code, 1
+        print(e.json(), file=sys.stderr)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description = """
+examples:
+{% for class, property in classes %}
+{% if property.is_a == "GeoJSONObject" or property.is_a == "Geometry" %}
+pydantic_validate_{{ name }} -t {{ class }} a{{ class }}.json
+{% endif %}
+{% endfor %}
+""",
+        formatter_class=argparse.RawTextHelpFormatter,
+    )
+
+    parser.add_argument(
+        "filepath", help="Path to JSON or YAML file containing data to be validated"
+    )
+    parser.add_argument(
+        "-t",
+        "--target-class",
+        type=str,
+        nargs=1,
+        help="Class within the schema to validate data against",
+    )
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        action="store_true",
+        help="Print success status on validation",
+    )
+
+    # print help text if no args specified
+    if len(sys.argv) == 1:
+        parser.print_help(sys.stderr)
+        sys.exit(1)
+
+    # parse arguments
+    args = parser.parse_args()
+
+    # Target class & filepath specified
+    if args.target_class and args.filepath:
+
+        # Lookup class name by string to get target class object
+        target_class = globals()[args.target_class[0]]
+
+        # If file extension is `.json`, parse as JSON
+        if args.filepath[-5:] == ".json":
+            with open(args.filepath, "r") as file:
+                data = json.loads(file.read())
+
+        # set verbosity
+        if args.verbose:
+            verbosity = True
+        else:
+            verbosity = False
+
+        # run validator
+        geojson_schema_validate(target_class, data, verbosity)
+        
